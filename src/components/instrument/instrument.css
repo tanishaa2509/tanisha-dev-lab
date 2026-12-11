@@ -1,0 +1,245 @@
+/* The outer box is still .instrument-stage from Hero.css (aspect ratio, border, overflow).
+   We only add a size container so the overlay adapts to the stage, not the viewport. */
+.instrument {
+  container-type: inline-size;
+}
+
+.instrument__canvas {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+}
+
+.instrument__canvas canvas {
+  touch-action: pan-y; /* vertical swipes keep scrolling the page */
+}
+
+.instrument[data-compact="true"] .instrument__canvas {
+  cursor: default;
+}
+
+.instrument[data-hot="true"] .instrument__canvas {
+  cursor: pointer;
+}
+
+.instrument .instrument-stage__tick {
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ---------- Overlay ---------- */
+.inst-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none; /* the canvas stays interactive underneath */
+}
+
+.inst-card {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  width: min(15rem, calc(100% - 2 * var(--space-3)));
+  padding: var(--space-3);
+  background: var(--color-surface);
+  border: var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.inst-card[data-iso="true"] {
+  pointer-events: auto;
+}
+
+.inst-card__kicker,
+.inst-card__hint,
+.inst-card__legend {
+  color: var(--color-ink-muted);
+}
+
+.inst-card__legend {
+  font-size: 0.625rem;
+  line-height: 1.5;
+}
+
+.inst-card__title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.inst-card__text {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--color-ink-muted);
+}
+
+.inst-card__heading {
+  margin-top: var(--space-2);
+  padding-top: var(--space-2);
+  width: 100%;
+  border-top: var(--hairline);
+}
+
+/* ---------- Part list ---------- */
+.inst-parts {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.inst-part {
+  display: grid;
+  grid-template-columns: 1.6rem 1fr;
+  align-items: baseline;
+  width: 100%;
+  padding: 0.3rem 0.4rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.inst-part[data-active="true"] {
+  background: var(--color-accent);
+  border-color: var(--graphite);
+}
+
+.inst-part-note {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--color-ink-muted);
+}
+
+.inst-part-note strong {
+  color: var(--color-ink);
+}
+
+/* ---------- Toolbar ---------- */
+.inst-bar {
+  position: absolute;
+  left: var(--space-3);
+  right: var(--space-3);
+  bottom: var(--space-3);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  pointer-events: none;
+}
+
+.inst-bar__group {
+  display: flex;
+  gap: var(--space-2);
+  pointer-events: auto;
+}
+
+.inst-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+  padding: 0 0.7rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  background: var(--color-surface);
+  border: var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    transform var(--dur-fast) var(--ease-mech),
+    background-color var(--dur-fast) var(--ease-mech),
+    box-shadow var(--dur-fast) var(--ease-mech);
+}
+
+.inst-btn:hover {
+  background: var(--color-bg);
+}
+
+.inst-btn:active {
+  transform: translate(1px, 1px);
+}
+
+/* Layers on = active/interactive = orange fill */
+.inst-toggle[aria-pressed="true"] {
+  background: var(--color-accent);
+  box-shadow: 2px 2px 0 var(--graphite);
+}
+
+/* Module chips: a square indicator that turns green when the module is active */
+.inst-chip::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border: 1px solid var(--graphite);
+}
+
+.inst-chip[aria-pressed="true"] {
+  background: var(--graphite);
+  color: var(--panel);
+}
+
+.inst-chip[aria-pressed="true"]::before {
+  background: var(--color-ok);
+  border-color: var(--color-ok);
+}
+
+/* ---------- Narrow stage (390px phones) ---------- */
+@container (max-width: 440px) {
+  .inst-card {
+    width: min(10.5rem, 52%);
+    gap: var(--space-1);
+    padding: var(--space-2);
+  }
+
+  .inst-card__text,
+  .inst-parts,
+  .inst-card__legend {
+    display: none;
+  }
+
+  .inst-card[data-iso="false"] .inst-card__legend {
+    display: block;
+  }
+
+  .inst-card__heading {
+    display: none;
+  }
+
+  /* Chips collapse to "01 02 03"; names stay available to screen readers */
+  .inst-chip__name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .inst-bar {
+    flex-wrap: nowrap;
+  }
+
+  .inst-btn {
+    padding: 0 0.55rem;
+  }
+}
