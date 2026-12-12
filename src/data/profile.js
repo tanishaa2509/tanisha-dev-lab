@@ -14,8 +14,8 @@ export const profile = {
   heroSpec: [
     { label: "Focus", value: "Backend, security and geospatial systems" },
     {
-      label: "Shipped",
-      value: "ThreatShield · DeltaView · Safeher (prototype)",
+      label: "Projects",
+      value: "ThreatShield · DeltaView · SafeHer (prototype)",
     },
     { label: "Context", value: "ISRO RRSC-North internship, Aug–Oct 2026" },
   ],
@@ -32,7 +32,7 @@ export const profile = {
 export const navLinks = [
   { id: "threatshield", index: "01", label: "ThreatShield", href: "#threatshield" },
   { id: "deltaview", index: "02", label: "DeltaView", href: "#deltaview" },
-  { id: "safeher", index: "03", label: "Safeher", href: "#safeher" },
+  { id: "safeher", index: "03", label: "SafeHer", href: "#safeher" },
   { id: "experience", label: "Experience", href: "#experience" },
   { id: "contact", label: "Contact", href: "#contact" },
 ];

@@ -38,6 +38,12 @@ export default function InstrumentOverlay({
               {focus.status.label}
             </span>
 
+            {selected && (
+              <a className="inst-go" href={`#${selected.id}`}>
+                Inspect panel <span aria-hidden="true">↓</span>
+              </a>
+            )}
+
             {structure && (
               <>
                 <p className="mono-label inst-card__kicker inst-card__heading">

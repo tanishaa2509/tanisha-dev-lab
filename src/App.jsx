@@ -1,9 +1,14 @@
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
+import ProjectPanels from "./components/projects/ProjectPanels";
 import { navLinks } from "./data/profile";
+import { projects } from "./data/projects";
 
-// Temporary anchors so the nav links scroll somewhere while we test.
-// Each is replaced by a real section component in the next steps.
+// Experience and Contact are still placeholders. Project anchors now come
+// from ProjectPanels, so they are filtered out here.
+const projectIds = new Set(projects.map((p) => p.id));
+const PLACEHOLDERS = navLinks.filter((l) => !projectIds.has(l.id));
+
 function PlaceholderSection({ id, label }) {
   return (
     <section
@@ -28,7 +33,8 @@ export default function App() {
       <Navbar />
       <main id="main">
         <Hero />
-        {navLinks.map((l) => (
+        <ProjectPanels />
+        {PLACEHOLDERS.map((l) => (
           <PlaceholderSection key={l.id} id={l.id} label={l.label} />
         ))}
       </main>

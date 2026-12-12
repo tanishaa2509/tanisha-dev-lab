@@ -12,10 +12,10 @@ export const MODULE_STYLE = {
     kind: "plate", x: 0, footprint: [2.0, 1.4],
     partH: 0.12, gapClosed: 0.02, gapOpen: 0.62, skew: 0.16,
   },
-  // Round drums, like soil/sensor canisters
+  // Six thin drums, one per documented module
   safeher: {
     kind: "drum", x: 2.3, footprint: [1.8, 1.8],
-    partH: 0.38, gapClosed: 0.02, gapOpen: 0.45, skew: 0,
+    partH: 0.2, gapClosed: 0.02, gapOpen: 0.22, skew: 0,
   },
 };
 
@@ -29,12 +29,10 @@ export const getStyle = (id) => MODULE_STYLE[id] ?? FALLBACK;
 /** Normalises the three different data shapes into { heading, parts } (top → bottom). */
 export function getStructure(project) {
   if (project.layers) return { heading: "Layers", parts: project.layers };
-  if (project.pipeline) return { heading: "Pipeline", parts: project.pipeline };
+  if (project.pipeline) return { heading: "Workflow", parts: project.pipeline };
   if (project.modules) return { heading: "Modules", parts: project.modules };
   return { heading: "Parts", parts: [] };
 }
-
-const DRUM_RADII = [0.78, 0.92, 1];
 
 /** Size + material tone for part `i` of `n` (i = 0 is the top part). */
 export function partDims(style, i, n) {
@@ -47,8 +45,8 @@ export function partDims(style, i, n) {
     return { h, scale: [fw * k, h, fd * k], tone: i === n - 1 ? "ink" : "panel" };
   }
   if (style.kind === "drum") {
-    const r = DRUM_RADII[Math.min(i, DRUM_RADII.length - 1)];
-    return { h, scale: [fw * r, h, fd * r], tone: "panel" };
+    const r = i % 2 === 0 ? 0.86 : 1; // alternating widths read as separate canisters
+    return { h, scale: [fw * r, h, fd * r], tone: i % 2 ? "steel" : "panel" };
   }
   return { h, scale: [fw, h, fd], tone: i % 2 ? "steel" : "panel" };
 }

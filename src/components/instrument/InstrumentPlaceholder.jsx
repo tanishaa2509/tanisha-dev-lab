@@ -1,7 +1,9 @@
 // Static stand-in. Next step replaces this with the React Three Fiber canvas,
 // keeping the same outer .instrument-stage box so the layout doesn't change.
 
-const MODULES = ["M1 · ThreatShield", "M2 · DeltaView", "M3 · AgriShield AI"];
+import { projects } from "../../data/projects";
+
+const MODULES = projects.map((p, i) => `M${i + 1} · ${p.name}`);
 
 export default function InstrumentPlaceholder() {
   return (
