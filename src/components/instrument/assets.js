@@ -5,18 +5,25 @@ import { COLORS } from "./theme";
 export const BOX = new BoxGeometry(1, 1, 1);
 export const CYL = new CylinderGeometry(0.5, 0.5, 1, 32);
 
-const lit = (color) => new MeshStandardMaterial({ color, roughness: 0.9, metalness: 0 });
+const lit = (color) => new MeshStandardMaterial({ color, roughness: 0.88, metalness: 0 });
 const flat = (color) => new MeshBasicMaterial({ color });
 
 export const MAT = {
-  panel: lit(COLORS.panel),
-  steel: lit(COLORS.steel),
-  ink: lit(COLORS.graphite),
-  active: lit(COLORS.orange), // highlighted part in the exploded view
+  // Base plate & mounting pad
+  plate: lit(COLORS.plate),
+  navy: lit(COLORS.navy),
+  pad: lit(COLORS.pad),
+  tick: flat(COLORS.cream),
 
-  // Unlit "signal" colours stay exactly on-palette
-  marker: flat(COLORS.orange),
-  lampIdle: flat(COLORS.graphite),
-  lampHover: flat(COLORS.orange),
-  lampOk: flat(COLORS.green), // selected / active module
+  // Module blocks & exploded layers: Warm Cream, Light Cream, Warm Sand
+  panel: lit(COLORS.cream),
+  steel: lit(COLORS.sand),
+  ink: lit(COLORS.lightCream),
+  active: lit(COLORS.coral),
+
+  // Unlit signal & fiducial colours (green strictly for active/verified status lamp)
+  marker: flat(COLORS.coral),
+  lampIdle: flat(COLORS.slate),
+  lampHover: flat(COLORS.coral),
+  lampOk: flat(COLORS.green),
 };

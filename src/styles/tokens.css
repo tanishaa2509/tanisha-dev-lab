@@ -1,32 +1,59 @@
 /* ==========================================================================
-   Design tokens — Interactive Tech Lab
-   Rule of thumb:
-   - Orange = interactive / active. Use as a FILL, never as small text
-     (contrast on Bench Grey is too low).
-   - Green  = verified / working status only. Use for dots and chips.
+   Design tokens — Deep Navy Ribbed Editorial + Cream + Sparing Coral
+   - Warm Cream / Light Cream = primary typography, headings, secondary controls.
+   - Deep Navy / Slate-Navy   = ribbed backdrop & translucent elevated panels.
+   - Coral (#FF6F59)          = sparing accent on active fills, progress bars,
+                                slider handles/tracks & status dots (never small text).
+   - Instrument Green         = verified / working status indicators only.
    ========================================================================== */
 
 :root {
   /* ---- Raw palette ---- */
-  --bench: #e7ebed;
-  --panel: #f7f8f8;
-  --graphite: #11161a;
-  --orange: #ff5a1f;
+  --navy: #0b162c;
+  --navy-rib-hi: #132342;
+  --navy-rib-lo: #081122;
+  --navy-surface: #14213d;
+  --cream: #f3ebdd;
+  --cream-light: #fbf7ef;
+  --sand: #cfc4ac;
+  --coral: #ff6f59;
+
+  --bench: var(--navy);
+  --panel: rgba(20, 33, 61, 0.72);
+  --panel-solid: var(--navy-surface);
+  --graphite: var(--cream);
   --green: #1f9d6b;
-  --steel: #b7c1c7;
+  --steel: rgba(243, 235, 221, 0.18);
 
   /* ---- Semantic colours ---- */
   --color-bg: var(--bench);
+  --color-bg-solid: var(--navy);
   --color-surface: var(--panel);
-  --color-ink: var(--graphite);
-  --color-ink-muted: color-mix(in srgb, var(--graphite) 72%, var(--bench));
+  --color-surface-solid: var(--panel-solid);
+  --color-ink: var(--cream);
+  --color-ink-strong: var(--cream-light);
+  --color-ink-muted: rgba(243, 235, 221, 0.74);
+  --color-ink-on-accent: var(--navy);
   --color-line: var(--steel);
-  --color-accent: var(--orange);
+  --color-accent: var(--cream);
+  --color-accent-hover: var(--cream-light);
+  --color-coral: var(--coral);
+  --color-coral-hover: #ff826f;
   --color-ok: var(--green);
 
   /* ---- Borders ---- */
-  --hairline: 1px solid var(--steel);
-  --border: 1px solid var(--graphite);
+  --hairline: 1px solid rgba(243, 235, 221, 0.16);
+  --border: 1px solid rgba(243, 235, 221, 0.24);
+  --border-card: 1px solid rgba(243, 235, 221, 0.16);
+
+  /* ---- Subtle ribbed architectural backdrop ---- */
+  --bg-ribbed: repeating-linear-gradient(
+    90deg,
+    rgba(19, 35, 66, 0.58) 0px,
+    rgba(11, 22, 44, 0.12) 12px,
+    rgba(8, 17, 34, 0.65) 24px,
+    rgba(11, 22, 44, 0.18) 34px
+  );
 
   /* ---- Typography ---- */
   --font-mono: "Martian Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -60,8 +87,9 @@
   --nav-h: 3.5rem;
 
   /* ---- Shape ---- */
-  --radius-sm: 2px;
-  --radius-md: 4px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-pill: 999px;
 
   /* ---- Measurement grid ---- */
   --grid-minor: 24px;

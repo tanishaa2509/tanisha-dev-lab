@@ -1,0 +1,191 @@
+/* ==========================================================================
+   Portrait card: a photo mounted on two stacked lab plates.
+   One object, two scales: --u is the depth/size multiplier (lg = 1, sm = .55),
+   so Hero and About portraits stay visually identical.
+   Motion is restrained: a slow 5px float and a few degrees of pointer tilt.
+   ========================================================================== */
+
+.portrait {
+  --u: 1;
+  --rest-rx: 3deg; /* resting pose: slightly turned so the layers read as depth */
+  --rest-ry: -7deg;
+  --persp: calc(1100px * var(--u));
+  --reach: calc(24px * var(--u)); /* room reserved for the plates behind the photo */
+
+  display: grid;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 32.5rem;
+  margin: 0;
+}
+
+.portrait--sm {
+  --u: 0.55;
+  --rest-ry: -6deg;
+  max-width: 11.5rem;
+}
+
+.portrait__scene {
+  position: relative;
+  padding: 0 var(--reach) var(--reach) 0; /* plates extend right and down, never past this box */
+  perspective: var(--persp);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- Ground shadow: stays put while the card floats above it ---------- */
+.portrait__shadow {
+  position: absolute;
+  left: 6%;
+  right: calc(var(--reach) + 2%);
+  bottom: 0;
+  height: calc(22px * var(--u));
+  background: radial-gradient(ellipse at center, rgb(4 9 20 / 0.55), transparent 70%);
+  filter: blur(calc(5px * var(--u)));
+  transform: translateX(calc(var(--nx, 0) * -12px * var(--u)));
+  transition: transform var(--t, 0.7s) var(--ease-mech);
+}
+
+/* ---------- Float + tilt (two wrappers so the two transforms never fight) ---------- */
+.portrait__float {
+  transform-style: preserve-3d;
+  animation: portrait-float 8s ease-in-out infinite;
+}
+
+.portrait__tilt {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(var(--rest-rx) + var(--rx, 0deg)))
+    rotateY(calc(var(--rest-ry) + var(--ry, 0deg)));
+  transition: transform var(--t, 0.7s) var(--ease-mech);
+}
+
+.portrait__scene[data-active] {
+  --t: 0.18s; /* follows the pointer closely; slower return when it leaves */
+}
+
+@keyframes portrait-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(calc(-5px * var(--u)));
+  }
+}
+
+/* ---------- Depth plates ---------- */
+.portrait__plate {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-sm);
+}
+
+.portrait__plate--back {
+  background-color: #101d38;
+  background-image:
+    linear-gradient(to right, rgba(243, 235, 221, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(243, 235, 221, 0.12) 1px, transparent 1px);
+  background-size: calc(14px * var(--u)) calc(14px * var(--u));
+  border: 1px solid rgba(243, 235, 221, 0.22);
+  transform: translate3d(calc(22px * var(--u)), calc(22px * var(--u)), calc(-56px * var(--u)));
+}
+
+.portrait__plate--mid {
+  background: var(--navy-surface);
+  border: 1px solid rgba(243, 235, 221, 0.34);
+  transform: translate3d(calc(11px * var(--u)), calc(11px * var(--u)), calc(-28px * var(--u)));
+}
+
+/* ---------- The photograph ---------- */
+.portrait__photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--navy-surface);
+  border: 1px solid rgba(243, 235, 221, 0.4);
+  border-radius: var(--radius-sm);
+  transform: translateZ(0);
+}
+
+.portrait__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 12%; /* anchor to the top so the face is never cropped */
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Soft highlight that follows the pointer; faint on purpose */
+.portrait__sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at var(--mx, 30%) var(--my, 20%),
+    rgb(255 255 255 / 0.2),
+    transparent 55%
+  );
+  transition: opacity 0.3s var(--ease-mech);
+}
+
+.portrait__scene[data-active] .portrait__sheen {
+  opacity: 1;
+}
+
+/* ---------- Registration marks (same language as the instrument stage) ---------- */
+.portrait__ticks {
+  position: absolute;
+  inset: calc(-7px * var(--u));
+  pointer-events: none;
+  transform: translateZ(calc(16px * var(--u)));
+}
+
+.portrait__ticks::before,
+.portrait__ticks::after {
+  content: "";
+  position: absolute;
+  width: calc(16px * var(--u));
+  height: calc(16px * var(--u));
+  border: 0 solid rgba(243, 235, 221, 0.65);
+}
+
+.portrait__ticks::before {
+  top: 0;
+  left: 0;
+  border-width: 2px 0 0 2px;
+}
+
+.portrait__ticks::after {
+  right: 0;
+  bottom: 0;
+  border-width: 0 2px 2px 0;
+}
+
+.portrait__caption {
+  color: var(--color-ink-muted);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 520px) {
+  .portrait--lg {
+    --u: 0.8;
+    --rest-ry: -5deg;
+  }
+}
+
+/* ---------- Reduced motion: keep the resting pose, drop all movement ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .portrait__float {
+    animation: none;
+  }
+
+  .portrait__tilt,
+  .portrait__shadow,
+  .portrait__sheen {
+    transition: none;
+  }
+}

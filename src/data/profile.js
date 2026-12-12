@@ -21,10 +21,9 @@ export const profile = {
   ],
 
   links: {
-    github: "https://github.com/tanishaa2509", // TODO
-    linkedin: "https://in.linkedin.com/in/tanisha-aamga-645642290", // TODO
-    email: "tanishaaamga@gmail.com", // TODO
-    resume: "/resume.pdf", // put the file in /public
+    github: "https://github.com/tanishaa2509",
+    linkedin: "https://www.linkedin.com/in/tanisha-aamga/",
+    email: "tanishaaamga@gmail.com",
   },
 };
 
@@ -33,6 +32,8 @@ export const navLinks = [
   { id: "threatshield", index: "01", label: "ThreatShield", href: "#threatshield" },
   { id: "deltaview", index: "02", label: "DeltaView", href: "#deltaview" },
   { id: "safeher", index: "03", label: "SafeHer", href: "#safeher" },
+  { id: "about", label: "About", href: "#about" },
   { id: "experience", label: "Experience", href: "#experience" },
   { id: "contact", label: "Contact", href: "#contact" },
 ];
+

@@ -104,12 +104,12 @@ export default function Module({
     : hovered
       ? MAT.lampHover
       : MAT.lampIdle;
-  const edgeColor = hovered ? COLORS.orange : COLORS.graphite;
+  const edgeColor = COLORS.navy;
   const padEdge = selected
-    ? COLORS.graphite
+    ? COLORS.cream
     : hovered
-      ? COLORS.orange
-      : COLORS.steel;
+      ? COLORS.coral
+      : COLORS.sand;
 
   // Group-level pointer events apply to the bench view only
   const benchHandlers = {
@@ -135,14 +135,14 @@ export default function Module({
       {/* Mounting pad */}
       <mesh
         geometry={BOX}
-        material={MAT.steel}
+        material={MAT.pad}
         position={[0, -0.005, 0]}
         scale={[fw + 0.3, 0.03, fd + 0.3]}
       >
         <Edges color={padEdge} />
       </mesh>
 
-      {/* Status lamp: graphite = idle, orange = hover, green = active */}
+      {/* Status lamp: slate = idle, coral = hover, green = active */}
       <mesh
         geometry={BOX}
         material={lampMat}
@@ -155,7 +155,7 @@ export default function Module({
         const d = dims[i];
         const isActive = selected && activePartId === part.id;
         const material = isActive ? MAT.active : MAT[d.tone];
-        const lineColor = d.tone === "ink" ? COLORS.steel : edgeColor;
+        const lineColor = edgeColor;
 
         const partHandlers = selected
           ? {
@@ -188,14 +188,14 @@ export default function Module({
         );
       })}
 
-      {/* Orange accent marker on the top part */}
+      {/* Coral fiducial marker on the top part */}
       <mesh
         ref={marker}
         geometry={BOX}
         material={MAT.marker}
         scale={[0.26, 0.08, 0.26]}
       >
-        <Edges color={COLORS.graphite} />
+        <Edges color={COLORS.navy} />
       </mesh>
     </group>
   );

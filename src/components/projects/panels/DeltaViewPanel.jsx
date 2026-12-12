@@ -105,7 +105,7 @@ export default function DeltaViewPanel({ project }) {
             </span>
           </div>
 
-          <label className="dv__range">
+          <label className="dv__range" style={{ "--pos": `${pos}%` }}>
             <span className="sr-only">Swipe position, pre-event to post-event</span>
             <input
               type="range"
@@ -117,10 +117,10 @@ export default function DeltaViewPanel({ project }) {
           </label>
 
           <div className="dv__toolbar" role="group" aria-label="Map layers">
-            <button type="button" className="pbtn" aria-pressed={boundary} onClick={() => setBoundary((v) => !v)}>
+            <button type="button" className="pbtn pbtn--dot" aria-pressed={boundary} onClick={() => setBoundary((v) => !v)}>
               Boundary
             </button>
-            <button type="button" className="pbtn" aria-pressed={detections} onClick={() => setDetections((v) => !v)}>
+            <button type="button" className="pbtn pbtn--coral" aria-pressed={detections} onClick={() => setDetections((v) => !v)}>
               Detections
             </button>
             <button type="button" className="pbtn" onClick={() => setPos(50)}>

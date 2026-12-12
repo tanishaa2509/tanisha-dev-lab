@@ -1,0 +1,273 @@
+/* ==========================================================================
+   Experience. Same lab language as the project panels:
+   solid ink markers = practical work, dashed + hatched = exposure only.
+   ========================================================================== */
+
+.xp {
+  padding-block: var(--space-8);
+}
+
+.xp__intro {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 46rem;
+  margin-bottom: var(--space-7);
+}
+
+.xp__timeline {
+  display: grid;
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Mobile: [rail] [content]; the date sits above the card */
+.xp__entry {
+  display: grid;
+  grid-template-columns: 1rem minmax(0, 1fr);
+  column-gap: var(--space-4);
+  row-gap: var(--space-3);
+}
+
+.xp__when {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  color: var(--color-ink-muted);
+}
+
+.xp__when-sub {
+  color: var(--color-ink);
+}
+
+.xp__rail {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.xp__node {
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  background: var(--cream);
+  border: 1px solid var(--cream-light);
+}
+
+.xp__line {
+  flex: 1;
+  width: 2px;
+  background: rgba(243, 235, 221, 0.2);
+}
+
+.xp__line-fill {
+  display: block;
+  height: 100%;
+  background: var(--color-coral);
+  transform-origin: top center;
+}
+
+/* ---------- Card ---------- */
+.xp__card {
+  grid-column: 2;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: var(--border-card);
+  border-top: 3px solid var(--color-coral);
+  border-radius: var(--radius-md);
+  backdrop-filter: blur(8px);
+}
+
+.xp__head {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-5) var(--space-5) var(--space-4);
+}
+
+.xp__org {
+  font-size: clamp(1.125rem, 1rem + 0.9vw, 1.625rem);
+  overflow-wrap: anywhere;
+}
+
+.xp__role {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.xp__meta {
+  border-block: var(--hairline);
+}
+
+.xp__meta-row {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+}
+
+.xp__meta-row + .xp__meta-row {
+  border-top: var(--hairline);
+}
+
+.xp__meta-row dt {
+  padding-top: 0.15rem;
+  color: var(--color-ink-muted);
+}
+
+.xp__meta-row dd {
+  font-size: 0.9375rem;
+}
+
+.xp__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding-inline: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-ink-strong);
+  text-decoration: none;
+  border-bottom: 2px solid var(--color-coral);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  transition:
+    background-color var(--dur-fast) var(--ease-mech),
+    color var(--dur-fast) var(--ease-mech);
+}
+
+.xp__link:hover {
+  background: var(--color-coral);
+  color: var(--color-ink-on-accent);
+}
+
+.xp__summary {
+  max-width: 40rem;
+  padding: var(--space-4) var(--space-5);
+  color: var(--color-ink-muted);
+}
+
+/* ---------- Practical vs exposure ---------- */
+.xp__split {
+  display: grid;
+  border-top: var(--hairline);
+}
+
+.xp__block {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-5);
+}
+
+.xp__block-label {
+  color: var(--color-ink-muted);
+}
+
+.xp__block-head {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.xp__list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+}
+
+.xp__list li {
+  position: relative;
+  padding-left: 1.1rem;
+}
+
+/* Solid square = something done */
+.xp__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 0.4rem;
+  height: 0.4rem;
+  background: var(--color-ink);
+}
+
+/* Hollow dashed square = exposure only */
+.xp__list--open li::before {
+  background: transparent;
+  border: 1px dashed rgba(243, 235, 221, 0.55);
+}
+
+.xp__block--exposure {
+  color: var(--color-ink-muted);
+  border-top: 1px dashed rgba(243, 235, 221, 0.28);
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0 7px,
+    rgba(243, 235, 221, 0.05) 7px 8px
+  );
+}
+
+.xp__block-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.xp__flag {
+  padding: 0.1rem 0.45rem;
+  color: var(--color-ink);
+  background: rgba(11, 22, 44, 0.75);
+  border: 1px dashed rgba(243, 235, 221, 0.32);
+  border-radius: var(--radius-sm);
+}
+
+.xp__note {
+  font-size: 0.875rem;
+}
+
+/* ---------- Desktop: date | rail | card ---------- */
+@media (min-width: 960px) {
+  .xp__entry {
+    grid-template-columns: 10rem 1rem minmax(0, 1fr);
+    column-gap: var(--space-5);
+  }
+
+  .xp__when {
+    grid-column: 1;
+    grid-row: 1;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding-top: 0.1rem;
+  }
+
+  .xp__rail {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .xp__card {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .xp__split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .xp__block--exposure {
+    border-top: 0;
+    border-left: 1px dashed rgba(243, 235, 221, 0.28);
+  }
+}

@@ -1,12 +1,16 @@
 import { Vector3 } from "three";
 
 export const COLORS = {
-  bench: "#E7EBED",
-  panel: "#F7F8F8",
-  graphite: "#11161A",
-  orange: "#FF5A1F",
+  bench: "#0B162C",
+  plate: "#0F1D38",
+  navy: "#14213D",
+  pad: "#192B4E",
+  cream: "#F3EBDD",
+  lightCream: "#FBF7EF",
+  sand: "#CFC4AC",
+  slate: "#5B6D8E",
+  coral: "#FF6F59",
   green: "#1F9D6B",
-  steel: "#B7C1C7",
 };
 
 // Base plate (world units)

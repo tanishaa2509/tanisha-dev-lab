@@ -45,10 +45,10 @@ export default function InstrumentScene({
     <>
       <CameraRig />
 
-      {/* Intensities are tuned for three's physical light units (r155+) */}
-      <ambientLight intensity={1.4} />
-      <directionalLight position={[3, 6, 4]} intensity={1.6} />
-      <directionalLight position={[-4, 2, 3]} intensity={0.5} />
+      {/* Intensities are calibrated for cream blocks on the dark navy stage */}
+      <ambientLight intensity={1.15} />
+      <directionalLight position={[3, 6, 4]} intensity={1.85} />
+      <directionalLight position={[-4, 2, 3]} intensity={0.45} />
 
       <BasePlate />
 

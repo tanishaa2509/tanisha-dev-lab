@@ -34,30 +34,30 @@ export default function BasePlate() {
 
   return (
     <group>
-      {/* Graphite slab */}
+      {/* Deep Navy slab */}
       <mesh
         geometry={BOX}
-        material={MAT.ink}
+        material={MAT.plate}
         position={[0, PLATE.h / 2, 0]}
         scale={[PLATE.w, PLATE.h, PLATE.d]}
       >
-        <Edges color={COLORS.steel} />
+        <Edges color={COLORS.cream} />
       </mesh>
 
-      {/* Off-white work surface */}
+      {/* Recessed Deep Navy work surface */}
       <mesh
         geometry={BOX}
-        material={MAT.panel}
+        material={MAT.navy}
         position={[0, PLATE.h + 0.01, 0]}
         scale={[PLATE.panelW, 0.02, PLATE.panelD]}
       >
-        <Edges color={COLORS.steel} />
+        <Edges color={COLORS.cream} />
       </mesh>
 
-      {/* Measurement ticks along the front edge */}
+      {/* Cream measurement ticks along the front edge */}
       <instancedMesh
         ref={ticks}
-        args={[BOX, MAT.panel, TICKS]}
+        args={[BOX, MAT.tick, TICKS]}
         frustumCulled={false}
       />
     </group>

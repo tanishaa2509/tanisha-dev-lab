@@ -90,7 +90,7 @@ export const projects = [
       "Monitoring dashboard",
     ],
 
-    links: { repo: "https://github.com/tanishaa2509/ThreatShield", demo: "" },
+    links: { repo: "https://github.com/tanishaa2509/ThreatShield.git", demo: "" },
   },
 
   {
@@ -134,7 +134,7 @@ export const projects = [
     ],
     resultFields: ["Area change", "Confidence", "Object count", "Processing time"],
 
-    links: { repo: "", demo: "" }, // hidden until a real URL is added
+    links: { repo: "https://github.com/tanishaa2509/Satlens-dashboard.git", demo: "" }, // hidden until a real URL is added
   },
 
   {
@@ -176,7 +176,7 @@ export const projects = [
       "Route Planner", "Emergency Contacts", "Notifications", "Profile & Settings",
     ],
 
-    links: { repo: "https://github.com/tanishaa2509/SafeHer", demo: "" },
+    links: { repo: "https://github.com/tanishaa2509/SafeHer.git", demo: "" },
   },
 ];
 

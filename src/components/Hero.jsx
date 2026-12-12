@@ -1,3 +1,5 @@
+import profilePhoto from "../assets/profile.webp";
+import PortraitCard from "./portrait/PortraitCard";
 import { lazy, Suspense } from "react";
 import { profile } from "../data/profile";
 import InstrumentPlaceholder from "./instrument/InstrumentPlaceholder";
@@ -12,6 +14,10 @@ export default function Hero() {
     <section id="top" className="hero grid-bg" aria-labelledby="hero-title">
       <div className="container hero__inner">
         <div className="hero__copy">
+          <div className="hero__identity">
+            <PortraitCard src={profilePhoto} alt="Portrait of Tanisha Aamga" variant="sm" width={420} height={520} priority />
+            <span className="mono-label">TANISHA AAMGA · SOFTWARE ENGINEER</span>
+          </div>
           <p className="eyebrow hero__eyebrow">
             <span className="hero__eyebrow-mark" aria-hidden="true" />
             {profile.credential}
@@ -37,7 +43,7 @@ export default function Hero() {
               Open the lab <span aria-hidden="true">↓</span>
             </a>
             <a className="btn btn--outline" href="#contact">
-              Resume / Contact
+              Contact
             </a>
           </div>
         </div>
@@ -54,3 +60,4 @@ export default function Hero() {
     </section>
   );
 }
+

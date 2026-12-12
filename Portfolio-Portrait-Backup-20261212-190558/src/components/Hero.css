@@ -1,0 +1,194 @@
+﻿.hero {
+  border-bottom: var(--border);
+}
+
+.hero__inner {
+  display: grid;
+  gap: var(--space-6);
+  padding-block: var(--space-6) var(--space-8);
+}
+
+/* Mobile: instrument first, copy below (as planned for 390px) */
+.hero__stage {
+  order: -1;
+}
+
+.hero__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+/* ---------- Eyebrow ---------- */
+.hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0.35rem 0.6rem;
+  background: var(--color-surface);
+  border: var(--hairline);
+  border-radius: var(--radius-sm);
+}
+
+.hero__eyebrow-mark {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--color-ink);
+}
+
+/* ---------- Title + lede ---------- */
+.hero__title {
+  font-size: var(--text-h1);
+  overflow-wrap: anywhere;
+}
+
+.hero__lede {
+  max-width: 34rem;
+  font-size: var(--text-lg);
+  color: var(--color-ink-muted);
+}
+
+/* ---------- 3-row spec ---------- */
+.spec {
+  width: 100%;
+  max-width: 36rem;
+  background: var(--color-surface);
+  border: var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.spec__row {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+}
+
+.spec__row + .spec__row {
+  border-top: var(--hairline);
+}
+
+.spec__row dt {
+  padding-top: 0.15rem;
+  color: var(--color-ink-muted);
+}
+
+.spec__row dd {
+  font-size: 0.9375rem;
+}
+
+/* ---------- Actions ---------- */
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+/* ---------- Instrument placeholder ---------- */
+.instrument-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  background: color-mix(in srgb, var(--color-surface) 70%, transparent);
+  border: var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.instrument-stage__label {
+  position: absolute;
+  top: var(--space-4);
+  left: var(--space-4);
+  color: var(--color-ink-muted);
+}
+
+.instrument-stage__stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: min(68%, 18rem);
+  transform: translateY(-0.5rem);
+}
+
+.instrument-stage__module {
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface);
+  border: var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.instrument-stage__module:first-child {
+  border-left: 4px solid var(--color-accent);
+}
+
+.instrument-stage__plate {
+  position: absolute;
+  bottom: var(--space-5);
+  left: 50%;
+  width: min(80%, 22rem);
+  height: 0.75rem;
+  background: var(--color-ink);
+  transform: translateX(-50%);
+}
+
+.instrument-stage__tick {
+  position: absolute;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 0 solid var(--color-ink);
+}
+
+.instrument-stage__tick--tl { top: 0.5rem; left: 0.5rem; border-width: 2px 0 0 2px; display: none; }
+.instrument-stage__tick--tr { top: 0.5rem; right: 0.5rem; border-width: 2px 2px 0 0; }
+.instrument-stage__tick--bl { bottom: 0.5rem; left: 0.5rem; border-width: 0 0 2px 2px; }
+.instrument-stage__tick--br { bottom: 0.5rem; right: 0.5rem; border-width: 0 2px 2px 0; }
+
+/* ---------- Desktop: two-column workbench ---------- */
+@media (min-width: 960px) {
+  .hero__inner {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: center;
+    gap: var(--space-8);
+    min-height: min(46rem, calc(100svh - var(--nav-h)));
+    padding-block: var(--space-8);
+  }
+
+  .hero__stage {
+    order: 0;
+  }
+
+  .instrument-stage {
+    aspect-ratio: 1 / 1;
+    max-height: 40rem;
+  }
+}
+
+/* ---------- Profile identity ---------- */
+.hero__identity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.hero__profile-photo {
+  width: 5.5rem;
+  height: 5.5rem;
+  flex: none;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 50%;
+  border: 3px solid var(--color-surface);
+  outline: var(--border);
+  box-shadow: 0 4px 18px rgb(0 0 0 / 10%);
+}
+
+@media (max-width: 480px) {
+  .hero__profile-photo {
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+}
